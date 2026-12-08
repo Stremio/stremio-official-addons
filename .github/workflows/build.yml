@@ -1,6 +1,6 @@
 name: Build
 
-on: push
+on: [push, pull_request]
 
 jobs:
   build:
@@ -20,5 +20,7 @@ jobs:
       run: npm ci
     - name: Build v1 and generate v1 index.json
       run: npm run --workspace stremio-official-addons build
+    - name: Validate v1 addon collection
+      run: npm test --workspace stremio-official-addons
     - name: Build v2
       run: npm run --workspace official-addons-v2 build

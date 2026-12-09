@@ -63,3 +63,14 @@ test('CLI succeeds for valid JSON without modifying the artifact', () => {
         assert.equal(fs.readFileSync(file, 'utf8'), contents);
     });
 });
+
+test('npm workspace prepublish hook rejects invalid JSON', { skip: !process.env.npm_execpath }, () => {
+    withFile('{', (file) => {
+        const result = spawnSync(process.execPath, [
+            process.env.npm_execpath,
+            'run', 'prepublishOnly', '--workspace', 'stremio-official-addons', '--', file,
+        ], { cwd: path.join(__dirname, '..'), encoding: 'utf8' });
+        assert.equal(result.status, 1, result.stdout + result.stderr);
+        assert.ok(result.stderr.includes(file));
+    });
+});

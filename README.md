@@ -34,8 +34,9 @@ non-empty collection, and descriptors that pass `stremio-addon-linter`.
 It does not fetch addon endpoints or modify the collection.
 
 The same artifact validation runs automatically before `npm publish` for the
-version 1 package. CI also validates the generated version 1 collection on pushes
-and pull requests. Version 2 retains its existing build-time descriptor validation.
+version 1 package. On pushes and pull requests, CI checks the committed collection
+before regenerating it, then validates the generated collection too. Version 2
+retains its existing build-time descriptor validation.
 
 # Release new version
 

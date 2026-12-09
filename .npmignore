@@ -4,5 +4,6 @@ deflate-macro/
 **/scripts
 **/src
 /target
+/test
 **/Cargo.toml
 **/Cargo.lock

@@ -26,6 +26,18 @@ Besides changing this module, you have to update all it's dependant packages, mo
 
 * stremio-api-legacy-shim: this one does not *depend on* this module, and does not include it, but it contains a separate list of official add-ons in `addons/official.js` that is respected by all apps using the legacy endpoints **ARCHIVED**
 
+## Validate version 1 before publishing
+
+Run `npm ci` and `npm test` from the repository root to validate the committed
+`index.json` and run the validation tests. The check requires valid JSON, a
+non-empty collection, and descriptors that pass `stremio-addon-linter`.
+It does not fetch addon endpoints or modify the collection.
+
+The same artifact validation runs automatically before `npm publish` for the
+version 1 package. On pushes and pull requests, CI checks the committed collection
+before regenerating it, then validates the generated collection too. Version 2
+retains its existing build-time descriptor validation.
+
 # Release new version
 
 ## Version 1.XX.XX

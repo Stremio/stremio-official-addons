@@ -4,7 +4,8 @@
   "description": "All the stremio official add-ons, in AddonCollection.load() format",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/validate.test.js && node scripts/validate.js",
+    "prepublishOnly": "node scripts/validate.js",
     "build": "./scripts/gen.js > index.json"
   },
   "repository": {
@@ -23,6 +24,7 @@
   "homepage": "https://stremio.com",
   "devDependencies": {
     "stremio-addon-client": "^1.5.2",
+    "stremio-addon-linter": "^1.7.0",
     "stremio-local-addon": "git+https://git@github.com/Stremio/stremio-local-addon.git#79cd88c32aa26270af8b662fa7bd92b657f6e14f"
   },
   "workspaces": [
